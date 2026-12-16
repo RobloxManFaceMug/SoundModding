@@ -1,0 +1,7 @@
+/build/
+*.exe
+*.o
+*.mp3
+*.ogg
+*.flac
+*.aiff
