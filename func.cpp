@@ -72,10 +72,8 @@ std::vector<std::string> MainMenu() {
     std::string FileFormat = "wav";
     std::string SndVolume = "1";
     std::string inputPath;
-    std::string outputPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/yippee.";
     std::vector<std::string> MetadataChanges = {"","","","",""};
     std::string MDID;       // stands for MetaData Intermediate Decision (i.e. do we change THIS part?)
-    bool NotQuit = true;
 
     std::cout << "Enter path to the desired file including the extention, ex: \"C:/MyFolder/sound.wav\": ";
     std::cin >> inputPath;
@@ -100,8 +98,9 @@ std::vector<std::string> MainMenu() {
                 (FileFormat == "FLAC") || (FileFormat == "flac") || 
                 (FileFormat == "OGG") || (FileFormat == "ogg") || 
                 (FileFormat == "MP3") || (FileFormat == "mp3") || 
-                (FileFormat == "AIFF") || (FileFormat == "aiff")) {
-                outputPathPre += FileFormat;
+                (FileFormat == "AIFF") || (FileFormat == "aiff")) 
+            {
+                continue;
             }
             else {
                 std::cout << "invalid format, converting to wav as a backup" << std::endl;

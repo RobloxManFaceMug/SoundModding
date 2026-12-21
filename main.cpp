@@ -18,12 +18,8 @@ int main() {
 
     float SndVolume = 1.0f;
     std::vector<std::string> MetadataChanges = {"","","","",""};
-    std::string FileFormatDec;
     std::string FFSD;       // stands for File Format Specific Decision
-    std::string VolumeDec;
     bool MetadataDec = false;
-    std::string MDID;       // stands for MetaData Intermediate Decision (i.e. do we change THIS part?)
-
     // left to right: title, artist, album, date, comment
     std::vector<int> MetadataTypes = {SF_STR_TITLE, SF_STR_ARTIST, SF_STR_ALBUM, SF_STR_DATE, SF_STR_COMMENT};
 
