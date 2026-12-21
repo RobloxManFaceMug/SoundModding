@@ -2,38 +2,16 @@
 #include <sndfile.hh>
 #include <iostream>
 #include <vector>
-#include <algorithm>
 #include <string>
+#include "func.h"
 
-// this is the best I've got stop judging me
-void changeVolume(SF_INFO &sfinfo, SNDFILE* InputFile, SNDFILE* OutputFile, const sf_count_t bufferFrames, std::vector<float> buffer, float SoundDiff) {
-
-    sf_count_t framesRead = 0;
-    while ((framesRead = sf_readf_float(InputFile, buffer.data(), bufferFrames)) > 0) {
-        sf_count_t totalSamples = framesRead * sfinfo.channels;
-        
-        for (sf_count_t i = 0; i < totalSamples; ++i) {
-            buffer[i] = std::clamp(buffer[i] * SoundDiff, -1.0f, 1.0f);
-        }
-
-        sf_writef_float(OutputFile, buffer.data(), framesRead);
-    }
-}
-
-// Volume       (V)
-// Format       (V)
-// Metadata     (-)
 int main() {
 
     // starting variables
     const char* inputPath = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/input/yippee.wav";
     std::string outputPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/yippee.";
     const char* outputPath;
-
-    //
     std::string outoutPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/outoutput/yippee.";
-    const char* outoutPath;
-    //
 
     float SndVolume = 1.0f;
     std::string FileFormatDec;
@@ -137,54 +115,13 @@ int main() {
     std::vector<float> buffer(bufferFrames * sfinfo.channels);
 
     changeVolume(sfinfo, InputFile, OutputFile, bufferFrames, buffer, SndVolume);
-
-    if ((FFSD == "WAV") || (FFSD == "wav")) {
-        sfinfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_16;
-    }
-    if ((FFSD == "FLAC") || (FFSD == "flac")) {
-        sfinfo.format = SF_FORMAT_FLAC | SF_FORMAT_PCM_16;
-    }
-    if ((FFSD == "OGG") || (FFSD == "ogg")) {
-        sfinfo.format = SF_FORMAT_OGG | SF_FORMAT_VORBIS;
-    }
-    if ((FFSD == "MP3") || (FFSD == "mp3")) {
-        sfinfo.format = SF_FORMAT_MPEG | SF_FORMAT_MPEG_LAYER_III;
-    }
-    if ((FFSD == "AIFF") || (FFSD == "aiff")) {
-        sfinfo.format = SF_FORMAT_AIFF | SF_FORMAT_PCM_16;
-    }
-    sf_writef_float(OutputFile, buffer.data(), sfinfo.frames);
+    changeFileType(sfinfo, FFSD, buffer, OutputFile);
 
     // deinitialization
     sf_close(InputFile);
     sf_close(OutputFile);
-    if ((MetadataDec == "Y") || (MetadataDec == "y")) {
-
-        // yes, really, files need to be opened AGAIN
-        SndfileHandle InputFile2(outputPath, SFM_READ);
-        if (InputFile2.error()) {
-            std::cout << "Error opening input file for metadata change" << std::endl;
-            return 1;
-        }
-        outoutPathPre += FFSD;
-        outoutPath = outoutPathPre.c_str();
-
-        SndfileHandle OutputFile2(outoutPath, SFM_WRITE, InputFile2.format(), InputFile2.channels(), InputFile2.samplerate());
-        if (OutputFile2.error()) {
-            std::cout << "Error opening output file for metadata change, somehow" << std::endl;
-            return 1;
-        }
-
-        for (int i = 0; i < 4; i++) {
-            if (MetadataChanges[i].length()) {
-                OutputFile2.setString(MetadataTypes[i], MetadataChanges[i].c_str());
-            }
-        }
-
-        std::vector<float> buffer(InputFile2.frames() * InputFile2.channels());
-        sf_count_t readCount = InputFile2.readf(buffer.data(), InputFile2.frames());
-        OutputFile2.writef(buffer.data(), readCount);
-    }
+    if ((MetadataDec == "Y") || (MetadataDec == "y"))
+        changeMetadata(outputPath, outoutPathPre, FFSD, MetadataTypes, MetadataChanges);
 
     std::cout << "program finished" << std::endl;
 
