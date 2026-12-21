@@ -29,6 +29,13 @@ int main() {
         return 1;
     }
 
+    // LtR: volume, format, title, artist, album, date, comment
+    std::vector<std::string> Choices = MainMenu();
+    for (int i = 0; i < 7; i++) {
+        std::cout << Choices[i] << std::endl;
+    }
+    //
+
     // presenting options
     // file's format
     std::cout << "change file format? (Y/N): ";
