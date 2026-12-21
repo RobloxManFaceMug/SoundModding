@@ -43,7 +43,7 @@ void changeMetadata(const char* outputPath, std::string outoutPathPre, std::stri
     // yes, really, files need to be opened AGAIN
     SndfileHandle InputFile(outputPath, SFM_READ);
     if (InputFile.error()) {
-        std::cout << "Error opening input file for metadata change" << std::endl;
+        std::cout << "Error opening input file for metadata change, check \"ouput\" folder" << std::endl;
     }
 
     outoutPathPre += FileFormat;
@@ -51,7 +51,7 @@ void changeMetadata(const char* outputPath, std::string outoutPathPre, std::stri
 
     SndfileHandle OutputFile(outoutPath, SFM_WRITE, InputFile.format(), InputFile.channels(), InputFile.samplerate());
     if (OutputFile.error()) {
-        std::cout << "Error opening output file for metadata change, somehow" << std::endl;
+        std::cout << "Error opening output file for metadata change, somehow, check \"outouput\" folder" << std::endl;
     }
 
     for (int i = 0; i < 4; i++) {
@@ -75,12 +75,13 @@ std::vector<std::string> MainMenu() {
     std::string outputPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/yippee.";
     std::vector<std::string> MetadataChanges = {"","","","",""};
     std::string MDID;       // stands for MetaData Intermediate Decision (i.e. do we change THIS part?)
+    bool NotQuit = true;
 
     std::cout << "Enter path to the desired file including the extention, ex: \"C:/MyFolder/sound.wav\": ";
     std::cin >> inputPath;
 
     while(true) {
-        std::cout << "Enter file's changes (volume, format, metadata, result): ";
+        std::cout << "Enter file's changes (volume, format, metadata, path, result): ";
         std::cin >> choice;
 
         // choose volume
@@ -110,36 +111,56 @@ std::vector<std::string> MainMenu() {
 
         // choose metadata
         else if (((choice == "metadata") || (choice == "Metadata") || (choice == "MetaData"))) {
-            std::cout << "change title? (Y/N): ";
-            std::cin >> MDID;
-            if ((MDID == "Y") || (MDID == "y")) {
-                std::cout << "input new title: ";
-                std::cin >> MetadataChanges[0];
+            std::cout << "type \"quit\" to go back" << std::endl;
+            for(int i = 0; i < 1; i++) {
+                std::cout << "change title? (Y/N): ";
+                std::cin >> MDID;
+                // is there a better way? yes. Do I care anymore? not at all.
+                if (MDID == "quit")
+                    break;
+                if ((MDID == "Y") || (MDID == "y")) {
+                    std::cout << "input new title: ";
+                    std::cin >> MetadataChanges[0];
+                }
+                std::cout << "change artist? (Y/N): ";
+                std::cin >> MDID;
+                if (MDID == "quit")
+                    break;
+                if ((MDID == "Y") || (MDID == "y")) {
+                    std::cout << "input new artist: ";
+                    std::cin >> MetadataChanges[1];
+                }
+                std::cout << "change album? (Y/N): ";
+                std::cin >> MDID;
+                if (MDID == "quit")
+                    break;
+                if ((MDID == "Y") || (MDID == "y")) {
+                    std::cout << "input new album: ";
+                    std::cin >> MetadataChanges[2];
+                }
+                std::cout << "change date? (Y/N): ";
+                std::cin >> MDID;
+                if (MDID == "quit")
+                    break;
+                if ((MDID == "Y") || (MDID == "y")) {
+                    std::cout << "input new date: ";
+                    std::cin >> MetadataChanges[3];
+                }
+                std::cout << "add a comment? (Y/N): ";
+                std::cin >> MDID;
+                if (MDID == "quit")
+                    break;
+                if ((MDID == "Y") || (MDID == "y")) {
+                    std::cout << "input a comment: ";
+                    std::cin >> MetadataChanges[4];
+                }
             }
-            std::cout << "change artist? (Y/N): ";
-            std::cin >> MDID;
-            if ((MDID == "Y") || (MDID == "y")) {
-                std::cout << "input new artist: ";
-                std::cin >> MetadataChanges[1];
-            }
-            std::cout << "change album? (Y/N): ";
-            std::cin >> MDID;
-            if ((MDID == "Y") || (MDID == "y")) {
-                std::cout << "input new album: ";
-                std::cin >> MetadataChanges[2];
-            }
-            std::cout << "change date? (Y/N): ";
-            std::cin >> MDID;
-            if ((MDID == "Y") || (MDID == "y")) {
-                std::cout << "input new date: ";
-                std::cin >> MetadataChanges[3];
-            }
-            std::cout << "add a comment? (Y/N): ";
-            std::cin >> MDID;
-            if ((MDID == "Y") || (MDID == "y")) {
-                std::cout << "input a comment: ";
-                std::cin >> MetadataChanges[4];
-            }
+        }
+
+        //choose new path
+        else if ((choice == "path") || (choice == "Path")) {
+            std::cout << "Enter path to the desired file including the extention, ex: \"C:/MyFolder/sound.wav\": ";
+            std::cin >> inputPath;
         }
 
         //choose to finish

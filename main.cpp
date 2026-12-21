@@ -6,9 +6,10 @@
 #include "func.h"
 
 int main() {
+    // A man chooses, a slave obeys.
+    // A man writes code however the hell he wants, a slave obeys C++ principles
 
     // starting variables
-    // C:/Users/RobloxManFaceMug/Desktop/yippee.wav
     const char* inputPath;
     std::string inputPathPre;
     const char* outputPath;
@@ -45,14 +46,14 @@ int main() {
     // opening input file
     SNDFILE* InputFile = sf_open(inputPath, SFM_READ, &sfinfo);
     if (!InputFile) {
-        std::cout << "Error opening input file" << std::endl;
+        std::cout << "Error opening input file, check paths" << std::endl;
         return 1;
     }
 
     // opening output file
     SNDFILE* OutputFile = sf_open(outputPath, SFM_WRITE, &sfinfo);
     if (!OutputFile) {
-        std::cout << "Error opening output file, somehow" << std::endl;
+        std::cout << "Error opening output file, somehow, check \"ouput\" folder" << std::endl;
         sf_close(InputFile);
         return 1;
     }
