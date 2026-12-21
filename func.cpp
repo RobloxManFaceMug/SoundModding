@@ -65,15 +65,14 @@ void changeMetadata(const char* outputPath, std::string outoutPathPre, std::stri
     OutputFile.writef(buffer.data(), readCount);
 }
 
+// this is the worst one yet, just look away
 std::vector<std::string> MainMenu() {
-    std::vector<std::string> ReturnValues = {"","","","","","",""};     // LtR: volume, format, title, artist, album, date, comment
+    std::vector<std::string> ReturnValues = {"","","","","","","",""};     // LtR: volume, format, title, artist, album, date, comment, inputPath
     std::string choice;
-    std::string FileFormat = "no";
+    std::string FileFormat = "wav";
     std::string SndVolume = "1";
     std::string inputPath;
     std::string outputPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/yippee.";
-    const char* outputPath;
-    std::string outoutPathPre = "C:/Users/RobloxManFaceMug/Desktop/SoundModding/output/outoutput/yippee.";
     std::vector<std::string> MetadataChanges = {"","","","",""};
     std::string MDID;       // stands for MetaData Intermediate Decision (i.e. do we change THIS part?)
 
@@ -105,7 +104,7 @@ std::vector<std::string> MainMenu() {
             }
             else {
                 std::cout << "invalid format, converting to wav as a backup" << std::endl;
-                outputPathPre += "wav";
+                FileFormat = "wav";
             }
         }
 
@@ -150,6 +149,7 @@ std::vector<std::string> MainMenu() {
             for (int i = 0; i < 5; i++) {
                 ReturnValues[i+2] = MetadataChanges[i];
             }
+            ReturnValues[7] = inputPath;
             return ReturnValues;
         }
 
