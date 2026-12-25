@@ -75,7 +75,8 @@ int main() {
     if (MetadataDec)
         changeMetadata(outputPath, outoutPathPre, FFSD, MetadataTypes, MetadataChanges);
 
-    std::cout << "program finished" << std::endl;
+    std::cout << "program finished, type \"quit\" to quit" << std::endl;
+    std::cin >> FFSD;
 
     return 0;
 }
